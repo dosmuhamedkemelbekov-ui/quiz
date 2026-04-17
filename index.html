@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенттік Квест | Тергеу басталды</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --accent-red: #b22222;
+            --accent-yellow: #ffcc00;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --police-tape: #ffcc00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Elements */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1453873531674-2151bcd01707?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 5px solid var(--accent-red);
+        }
+
+        .hero-badge {
+            background: var(--accent-red);
+            padding: 5px 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent-yellow);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .hero-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 5px;
+            backdrop-filter: blur(5px);
+            border-left: 3px solid var(--accent-red);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--accent-red);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            border-radius: 2px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(178, 34, 34, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #e62e2e;
+            box-shadow: 0 6px 20px rgba(178, 34, 34, 0.6);
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-red);
+            margin: 15px auto;
+        }
+
+        /* About Block */
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card-mini {
+            background: var(--card-bg);
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .card-mini:hover {
+            border-color: var(--accent-red);
+            transform: scale(1.02);
+        }
+
+        .card-mini i {
+            font-size: 2.5rem;
+            color: var(--accent-red);
+            margin-bottom: 15px;
+        }
+
+        /* Quest Structure */
+        .floor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .floor-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 1px solid #222;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floor-number {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.05);
+            z-index: 0;
+        }
+
+        .floor-card h3 {
+            color: var(--accent-red);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            z-index: 1;
+            position: relative;
+        }
+
+        .floor-card ul {
+            list-style: none;
+            z-index: 1;
+            position: relative;
+        }
+
+        .floor-card ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .floor-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-yellow);
+        }
+
+        .final-card {
+            grid-column: 1 / -1;
+            background: var(--accent-red);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .final-card h3 { color: white; }
+        .final-card ul li::before { color: white; }
+
+        /* Rules & Info */
+        .rules-info-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .rules-block, .info-block {
+            background: #111;
+            padding: 40px;
+            border-left: 5px solid var(--accent-yellow);
+        }
+
+        .rules-block ul, .info-block ul {
+            list-style: none;
+        }
+
+        .rules-block li, .info-block li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .penalty {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,0,0,0.1);
+            border: 1px dashed red;
+            color: #ff6666;
+            font-weight: bold;
+        }
+
+        /* Prizes */
+        .prizes-section {
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            padding: 100px 20px;
+        }
+
+        .prize-box {
+            display: inline-block;
+            padding: 40px;
+            border: 2px solid var(--accent-yellow);
+            border-radius: 10px;
+        }
+
+        .prize-box i {
+            font-size: 3rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        /* Contacts */
+        .contacts {
+            text-align: center;
+            background: var(--card-bg);
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-btn:hover {
+            background: #1eb954;
+        }
+
+        .phone-link {
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Police Tape Decorative */
+        .police-tape {
+            background: var(--accent-yellow);
+            color: black;
+            padding: 10px 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            display: flex;
+            gap: 50px;
+            border-top: 2px solid black;
+            border-bottom: 2px solid black;
+            transform: rotate(-1deg);
+            width: 110%;
+            margin-left: -5%;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .rules-info-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-badge">Құпия тергеу</div>
+        <h1>Студенттік Квест</h1>
+        <p>Шындықтың бетін ашуға дайынсың ба? ЕАГИ колледжінің ең жұмбақ оқиғасы сені күтеді.</p>
+        
+        <div class="hero-info">
+            <div class="info-item">
+                <i class="fa-solid fa-calendar-days"></i> 4 Мамыр
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-clock"></i> 12:00
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i> ЕАГИ Колледжі
+            </div>
+        </div>
+
+        <a href="#contacts" class="btn">Қатысу үшін хабарласу</a>
+    </header>
+
+    <div class="police-tape">
+        <span>CRIME SCENE DO NOT CROSS</span>
+        <span>CAUTION: INVESTIGATION IN PROGRESS</span>
+        <span>CRIME SCENE DO NOT CROSS</span>
+        <span>CAUTION: INVESTIGATION IN PROGRESS</span>
+        <span>CRIME SCENE DO NOT CROSS</span>
+    </div>
+
+    <!-- About Section -->
+    <section class="container">
+        <h2 class="section-title">Іс туралы мәлімет</h2>
+        <div class="about-cards">
+            <div class="card-mini">
+                <i class="fa-solid fa-user-graduate"></i>
+                <h3>Қатысушылар</h3>
+                <p>1 курс студенттері</p>
+            </div>
+            <div class="card-mini">
+                <i class="fa-solid fa-users-viewfinder"></i>
+                <h3>Команда құрамы</h3>
+                <p>Әр команда 4 адамнан тұрады</p>
+            </div>
+            <div class="card-mini">
+                <i class="fa-solid fa-building"></i>
+                <h3>Локация</h3>
+                <p>Колледждің 1, 2, 3 этаждары</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quest Structure -->
+    <section class="container" id="structure">
+        <h2 class="section-title">Квест құрылымы</h2>
+        <div class="floor-grid">
+            <!-- 1 Floor -->
+            <div class="floor-card">
+                <div class="floor-number">1</div>
+                <h3>1-ші ЭТАЖ</h3>
+                <ul>
+                    <li>Жұмбақ камера туралы мәліметтер</li>
+                    <li>Келесі локацияға бағыт алу</li>
+                </ul>
+            </div>
+            <!-- 2 Floor -->
+            <div class="floor-card">
+                <div class="floor-number">2</div>
+                <h3>2-ші ЭТАЖ</h3>
+                <ul>
+                    <li>3 күдікті және 1 куәгер</li>
+                    <li>Кітапханадағы қосымша фактілер</li>
+                    <li><strong>Мақсат:</strong> Кім өтірік айтып тұрғанын табу</li>
+                </ul>
+            </div>
+            <!-- 3 Floor -->
+            <div class="floor-card">
+                <div class="floor-number">3</div>
+                <h3>3-ші ЭТАЖ</h3>
+                <ul>
+                    <li>Шифр: Сандарды әріптерге айналдыру</li>
+                    <li><strong>Мақсат:</strong> Финалдық сөзді анықтау</li>
+                </ul>
+            </div>
+            <!-- Final -->
+            <div class="floor-card final-card">
+                <h3>ФИНАЛ: Шешім қабылдау</h3>
+                <p>Барлық командалар 1-қабатқа жиналады</p>
+                <ul style="display:inline-block; text-align: left; margin-top:15px;">
+                    <li>Кім кінәлі екенін атау</li>
+                    <li>Оқиғаның қалай болғанын дәлелдеу</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules & Info -->
+    <section class="container">
+        <div class="rules-info-wrapper">
+            <div class="rules-block">
+                <h2 style="margin-bottom: 20px; color: var(--accent-yellow);"><i class="fa-solid fa-gavel"></i> Ережелер</h2>
+                <ul>
+                    <li><i class="fa-solid fa-ban"></i> Жүгіруге қатаң тыйым салынады</li>
+                    <li><i class="fa-solid fa-handshake-slash"></i> Басқа командаға көмектеспеу</li>
+                    <li><i class="fa-solid fa-map-location"></i> Тек 1–3 қабат аралығында қозғалу</li>
+                    <li><i class="fa-solid fa-file-circle-xmark"></i> Қағаздарды алмау және жыртпау</li>
+                </ul>
+                <div class="penalty">
+                    ⚠️ Ереже бұзған жағдайда: Командадан 1 адам ойыннан шығарылады (Штраф)
+                </div>
+            </div>
+            <div class="info-block">
+                <h2 style="margin-bottom: 20px; color: var(--accent-yellow);"><i class="fa-solid fa-circle-info"></i> Маңызды ақпарат</h2>
+                <ul>
+                    <li><i class="fa-solid fa-camera"></i> Тапсырмаларды орындау барысында дәлел ретінде фото түсіріп отыру керек</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Белгілі уақыт аралығында "Полиция" тексеру жүргізеді</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes -->
+    <section class="prizes-section">
+        <div class="container">
+            <div class="prize-box">
+                <i class="fa-solid fa-box-open"></i>
+                <h2 class="section-title" style="margin-bottom: 20px;">Сыйлықтар</h2>
+                <p style="font-size: 1.5rem; font-style: italic;">Әр командаға арналған жақсы приздарымыз бар!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Қатысу үшін</h2>
+            <p>Тергеуге қосылу үшін төмендегі нөмірлерге хабарласыңыз немесе WhatsApp-қа жазыңыз:</p>
+            
+            <div class="contact-links">
+                <a href="tel:+77712312758" class="phone-link">+7 771 231 27 58</a>
+                <a href="tel:+77089226395" class="phone-link">+7 708 922 63 95</a>
+                <br>
+                <a href="https://wa.me/77712312758" class="btn whatsapp-btn">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp-қа жазу
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; font-size: 0.8rem; color: var(--text-gray); border-top: 1px solid #222;">
+        &copy; 2024 Студенттік квест | ЕАГИ Колледжі | Барлық құқықтар қорғалған
+    </footer>
+
+</body>
+</html>
